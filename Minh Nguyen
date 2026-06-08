@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minister Tax Calculator – Neumorphism UI</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #e0e0e0;
+      padding: 40px;
+    }
+    .container {
+      max-width: 900px;
+      margin: auto;
+      padding: 30px;
+      border-radius: 20px;
+      background: #e0e0e0;
+      box-shadow: 20px 20px 60px #bebebe, -20px -20px 60px #ffffff;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #333;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    th {
+      background: #d6d6d6;
+      padding: 12px;
+      border-radius: 10px;
+    }
+    td {
+      padding: 12px;
+    }
+    input {
+      width: 120px;
+      padding: 10px;
+      border-radius: 12px;
+      border: none;
+      background: #e0e0e0;
+      box-shadow: inset 5px 5px 10px #bebebe, inset -5px -5px 10px #ffffff;
+    }
+    button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 15px;
+      border-radius: 15px;
+      border: none;
+      background: #e0e0e0;
+      font-size: 18px;
+      cursor: pointer;
+      box-shadow: 5px 5px 15px #bebebe, -5px -5px 15px #ffffff;
+    }
+    button:active {
+      box-shadow: inset 5px 5px 15px #bebebe, inset -5px -5px 15px #ffffff;
+    }
+    .clickable {
+      cursor: pointer;
+      font-weight: bold;
+      color: #0078D7;
+    }
+    .info-box {
+      margin-top: 20px;
+      padding: 20px;
+      border-radius: 15px;
+      background: #e0e0e0;
+      box-shadow: inset 5px 5px 15px #bebebe, inset -5px -5px 15px #ffffff;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Minister Tax Calculator – Neumorphism UI</h2>
+    <table>
+      <tr>
+        <th>Hạng mục</th>
+        <th>Phần trăm / Box</th>
+        <th>Số tiền</th>
+      </tr>
+      <tr onclick="showInfo('income')" class="clickable">
+        <td>Tổng Income</td><td>—</td><td><input type="number" id="income" value="3480.50"></td>
+      </tr>
+      <tr onclick="showInfo('housing')" class="clickable">
+        <td>Housing Allowance</td><td>Box 14 (W‑2)</td><td><input type="number" id="housing" value="2114.00"></td>
+      </tr>
+      <tr onclick="showInfo('seca')" class="clickable">
+        <td>SECA</td><td>15.3%</td><td><input type="number" id="secaAllowance" value="855.96"></td>
+      </tr>
+      <tr onclick="showInfo('secaSupport')" class="clickable">
+        <td>Hội Thánh hỗ trợ SECA</td><td>Không bắt buộc</td><td><input type="number" id="secaSupport" value="131.96"></td>
+      </tr>
+      <tr onclick="showInfo('pastorPay')" class="clickable">
+        <td>Mục sư phải đóng SECA</td><td>15.3%</td><td><input type="number" id="pastorSECA" readonly></td>
+      </tr>
+      <tr onclick="showInfo('federal')" class="clickable">
+        <td>Thuế Liên bang</td><td>1040 – Line 25</td><td><input type="number" id="federalWH" value="645.81"></td>
+      </tr>
+      <tr onclick="showInfo('state')" class="clickable">
+        <td>Thuế Tiểu bang</td><td>State Return</td><td><input type="number" id="stateWH" value="110.00"></td>
+      </tr>
+      <tr onclick="showInfo('ss')" class="clickable">
+        <td>Social Security</td><td>Included in SECA</td><td><input type="number" id="ss" readonly></td>
+      </tr>
+      <tr onclick="showInfo('medicare')" class="clickable">
+        <td>Medicare</td><td>Included in SECA</td><td><input type="number" id="medicare" readonly></td>
+      </tr>
+      <tr onclick="showInfo('net')" class="clickable">
+        <td>Net Pay</td><td>—</td><td><input type="number" id="netPay" readonly></td>
+      </tr>
+    </table>
+    <button onclick="calculate()">Tính Toán</button>
+    <div id="info" class="info-box"></div>
+  </div>
+
+  <script>
+    function calculate() {
+      const income = parseFloat(document.getElementById("income").value);
+      const housing = parseFloat(document.getElementById("housing").value);
+      const secaAllowance = parseFloat(document.getElementById("secaAllowance").value);
+      const secaSupport = parseFloat(document.getElementById("secaSupport").value);
+      const federalWH = parseFloat(document.getElementById("federalWH").value);
+      const stateWH = parseFloat(document.getElementById("stateWH").value);
+
+      const totalIncome = income + housing + secaAllowance + secaSupport;
+      const secaRate = 0.153;
+      const pastorSECA = totalIncome * secaRate;
+      const ss = totalIncome * 0.124;
+      const medicare = totalIncome * 0.029;
+      const netPay = income - federalWH - stateWH;
+
+      document.getElementById("pastorSECA").value = pastorSECA.toFixed(2);
+      document.getElementById("ss").value = ss.toFixed(2);
+      document.getElementById("medicare").value = medicare.toFixed(2);
+      document.getElementById("netPay").value = netPay.toFixed(2);
+    }
+
+    function showInfo(type) {
+      const info = {
+        income: "Tổng income bao gồm salary + housing allowance + hỗ trợ SECA.",
+        housing: "Housing Allowance miễn thuế liên bang nhưng vẫn chịu SECA.",
+        seca: "SECA = 15.3% (12.4% SS + 2.9% Medicare).",
+        secaSupport: "Hội Thánh hỗ trợ SECA là tùy chọn, không bắt buộc.",
+        pastorPay: "Mục sư phải tự đóng toàn bộ 15.3% SECA.",
+        federal: "Thuế liên bang ghi vào Form 1040 – Line 25.",
+        state: "Thuế tiểu bang tùy từng bang.",
+        ss: "Social Security = 12.4% trong SECA.",
+        medicare: "Medicare = 2.9% trong SECA.",
+        net: "Net Pay = Salary – Federal WH – State WH."
+      };
+      document.getElementById("info").style.display = "block";
+      document.getElementById("info").innerText = info[type];
+    }
+  </script>
+</body>
+</html>
